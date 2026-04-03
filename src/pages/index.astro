@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.jsx';
+import GridHub from '../components/GridHub.astro';
+import TravelBills from '../components/TravelBills.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FooterContact from '../components/FooterContact.astro';
+
+// We disable prefetching for smoother initial load and focus on our hand-crafted GSAP animations
+---
+
+<Layout title="Sri Lavanya Photo Studio & Online Services" description="One Stop. Every Service. Done Right. Serving Atmakur, Andhra Pradesh.">
+  
+  <!-- Preloader Screen -->
+  <div id="preloader" class="fixed inset-0 z-[99999] bg-deep-blue flex flex-col items-center justify-center">
+    <div class="overflow-hidden">
+      <h1 class="text-4xl md:text-5xl font-display text-white mb-4 translate-y-full preloader-text">Sri Lavanya</h1>
+    </div>
+    <div class="w-64 h-[2px] bg-white/10 relative overflow-hidden">
+      <div class="absolute top-0 left-0 h-full bg-gold w-full -translate-x-full preloader-bar"></div>
+    </div>
+  </div>
+
+  <main class="relative bg-deep-blue text-white overflow-hidden selection:bg-gold selection:text-deep-blue opacity-0" id="main-content">
+    
+    <Hero />
+    
+    <Services client:load />
+    
+    <GridHub />
+    
+    <TravelBills />
+    
+    <HowItWorks />
+    
+    <FooterContact />
+
+  </main>
+</Layout>
+
+<script>
+  import { gsap } from "gsap";
+
+  // Preloader wipe animation
+  window.addEventListener("load", () => {
+    const tl = gsap.timeline();
+
+    tl.to(".preloader-text", { y: 0, duration: 0.8, ease: "power3.out" })
+      .to(".preloader-bar", { x: "0%", duration: 1, ease: "power2.inOut" })
+      .to(".preloader-bar", { x: "100%", duration: 0.8, ease: "power2.inOut" }, "+=0.2")
+      .to(".preloader-text", { y: "-100%", opacity: 0, duration: 0.5, ease: "power3.in" }, "-=0.6")
+      .to("#preloader", { yPercent: -100, duration: 1, ease: "expo.inOut" })
+      .to("#main-content", { opacity: 1, duration: 0.1 }, "-=1")
+      // After preloader finishes, we could trigger custom events if needed, but Hero animations will naturally catch up or we just let them play.
+  });
+</script>

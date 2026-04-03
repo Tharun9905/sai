@@ -1,0 +1,142 @@
+---
+import { FileText, GraduationCap, Printer, Fingerprint, Car, Award, CreditCard, School, BookOpen, Briefcase, PaintBucket, Copy, Layers, Maximize } from 'lucide-react';
+
+const categories = [
+  {
+    title: "Government IDs",
+    icon: "🏛️",
+    items: [
+      { name: "Aadhaar", desc: "Updates & Biometrics", Icon: Fingerprint, steps: ["Bring your ID/Address proof to the studio.", "We submit the update request on the official portal for you.", "You get an immediate acknowledgment slip!"] },
+      { name: "Driving License", desc: "New & Renewals", Icon: Car, steps: ["Tell us your requirement (New, Renewal, Learning).", "Provide basic identity details.", "We complete and submit the complex RTO forms on your behalf."] },
+      { name: "Voter ID", desc: "Registrations & Corrections", Icon: Award, steps: ["Hand over your age/address proof.", "We digitally register your application.", "Track your new Voter ID delivery right to your home."] },
+      { name: "PAN Card", desc: "Applications & Links", Icon: CreditCard, steps: ["Provide two passport photos and your Aadhaar.", "We fill the application and link it.", "Your physical PAN card arrives in the mail shortly!"] },
+    ]
+  },
+  {
+    title: "Education & Career",
+    icon: "🎓",
+    items: [
+      { name: "School Applications", desc: "Admissions & Forms", Icon: School, steps: ["Bring the required certificates to the studio.", "We carefully fill out all the online forms.", "Review the details together and submit securely."] },
+      { name: "College Forms", desc: "Degrees & Transcripts", Icon: BookOpen, steps: ["Provide your previous marksheets.", "We confidently handle the university portal uploads and fees.", "Walk out with a final submission receipt printed for you."] },
+      { name: "Job Portals", desc: "Resume & Applications", Icon: Briefcase, steps: ["Bring or share your resume on WhatsApp.", "We actively apply to your desired job portals.", "Receive confirmation emails directly to your inbox."] },
+    ]
+  },
+  {
+    title: "Print & Admin",
+    icon: "🖨️",
+    items: [
+      { name: "Color Printing", desc: "High-Res HD Prints", Icon: PaintBucket, steps: ["Snap us your documents on WhatsApp.", "We print them immediately using high-quality inkjet/laser.", "Collect your crisp, colorful prints anytime."] },
+      { name: "B&W / Xerox", desc: "Bulk Copying Services", Icon: Copy, steps: ["Bring your textbooks, notes, or IDs.", "We run them through high-speed bulk copiers.", "Get sorted, stapled copies in minutes."] },
+      { name: "Lamination", desc: "Secure & Preserve", Icon: Layers, steps: ["Hand over your important certificates.", "We heat-seal them in premium transparent pouches.", "Your documents are now waterproof and protected forever."] },
+      { name: "PVC Cards", desc: "Durable Plastic Cards", Icon: Maximize, steps: ["Provide your paper Aadhaar, PAN, or Health ID.", "We print them digitally onto a hard plastic PVC card.", "It fits perfectly and durably in your wallet!"] },
+    ]
+  }
+];
+---
+
+<section id="digital-services" class="py-24 px-4 bg-transparent relative border-y border-white/5">
+  <!-- Subtle background glow -->
+  <div class="absolute top-0 right-0 w-1/3 h-full bg-gold/5 blur-[120px] pointer-events-none rounded-full mix-blend-screen opacity-50"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid-header mb-20 md:w-2/3">
+      <h2 class="text-4xl md:text-5xl font-display font-medium text-white mb-6">Digital Hub</h2>
+      <div class="gold-rule w-0 h-[2px] bg-gradient-to-r from-gold to-transparent mb-6"></div>
+      <p class="text-lg font-body text-muted">Comprehensive online services managed with precision. We handle the paperwork so you don't have to.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      {categories.map((category) => (
+        <div class="category-col">
+          <h3 class="text-2xl font-display text-white mb-8 flex items-center gap-3">
+            <span class="text-3xl">{category.icon}</span>
+            <span class="border-b border-white/10 pb-1">{category.title}</span>
+          </h3>
+          
+          <div class="space-y-4">
+            {category.items.map((item) => {
+              const IconComp = item.Icon;
+              return (
+                <div class="glass-card p-4 group flex items-start gap-4 hover:bg-white/10 transition-colors duration-300 interactive cursor-pointer hover-scanline trigger-service-modal" data-title={item.name} data-steps={JSON.stringify(item.steps)}>
+                  <div class="w-10 h-10 rounded bg-navy border border-white/10 flex items-center justify-center text-gold group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-300">
+                    {/* Render the Lucide icon statically */}
+                    <IconComp size={20} />
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-display text-white group-hover:text-gold transition-colors">{item.name}</h4>
+                    <p class="text-sm font-body text-muted">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Micro-bounce is handled via group-hover utility up there */
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Gold rule draw-in
+  gsap.to(".gold-rule", {
+    width: "100%", // Drawn in width
+    duration: 1.2, 
+    ease: "power3.inOut",
+    scrollTrigger: { 
+      trigger: ".grid-header", 
+      start: "top 85%" 
+    }
+  });
+
+  // Stagger in categories columns
+  gsap.from(".category-col", {
+    y: 40,
+    opacity: 0,
+    stagger: 0.2,
+    duration: 0.8,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: ".grid-header",
+      start: "top 70%"
+    }
+  });
+
+  // Skew on scroll effect for the columns
+  let proxy = { skew: 0 },
+      skewSetter = gsap.quickSetter(".category-col", "skewY", "deg"), 
+      clamp = gsap.utils.clamp(-5, 5); 
+
+  ScrollTrigger.create({
+    onUpdate: (self) => {
+      let skew = clamp(self.getVelocity() / -300);
+      // only do something if the skew is MORE severe. Remember, we're always tweening back to 0
+      if (Math.abs(skew) > Math.abs(proxy.skew)) {
+        proxy.skew = skew;
+        gsap.to(proxy, {skew: 0, duration: 0.8, ease: "power3", overwrite: true, onUpdate: () => skewSetter(proxy.skew)});
+      }
+    }
+  });
+
+  // Service Modal Trigger logic
+  document.querySelectorAll(".trigger-service-modal").forEach(card => {
+    card.addEventListener("click", () => {
+      const title = card.getAttribute("data-title");
+      const stepsStr = card.getAttribute("data-steps");
+      if(title && stepsStr) {
+        const steps = JSON.parse(stepsStr);
+        window.dispatchEvent(new CustomEvent('open-service-modal', {
+          detail: { title, steps }
+        }));
+      }
+    });
+  });
+</script>

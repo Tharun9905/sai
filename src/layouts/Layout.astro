@@ -1,0 +1,173 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Sri Lavanya Photo Studio & Online Services in Atmakur, Andhra Pradesh. One Stop. Every Service. Done Right." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- OpenGraph/Twitter Meta -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>{title}</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Sri Lavanya Photo Studio & Online Services",
+        "telephone": "+919010421239",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Atmakur",
+          "addressRegion": "Andhra Pradesh"
+        },
+        "openingHours": "Mo-Su 09:00-21:00",
+        "priceRange": "₹"
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Grain overlay -->
+    <svg class="grain-overlay">
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noise)" />
+    </svg>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden lg:block" id="cursor"></div>
+
+    <Navbar />
+
+    <!-- Persistent Global Background -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+      <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-luminosity" />
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-deep-blue/95 to-deep-blue"></div>
+    </div>
+
+    <div class="pt-20"> <!-- Padding to offset fixed navbar -->
+      <slot />
+    </div>
+
+    <!-- Global Service Explanation Modal -->
+    <div id="service-explanation-modal" class="fixed inset-0 z-[10000] bg-deep-blue/95 backdrop-blur-xl flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+      <div class="glass-card-gold max-w-lg w-full p-8 relative transform scale-95 transition-transform duration-300" id="service-modal-content">
+        <button id="close-service-modal" class="absolute top-4 right-4 text-white/50 hover:text-white interactive">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <h3 id="service-modal-title" class="text-3xl font-display text-gold mb-6 border-b border-white/10 pb-4">Service</h3>
+        <p class="text-white/80 font-body mb-4 uppercase tracking-wider text-sm">How it works:</p>
+        <ul id="service-modal-steps" class="space-y-4">
+          <!-- Steps injected here -->
+        </ul>
+        <div class="mt-8 text-center">
+          <a href="/contact" class="inline-block bg-gold hover:bg-gold-light text-deep-blue font-body font-medium px-8 py-3 rounded transition-colors uppercase tracking-wider text-sm interactive w-full">I'm Ready - Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript" is:inline>
+      var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+      (function(){
+      var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+      s1.async=true;
+      s1.src='https://embed.tawk.to/69ce34cfbe444a1c3a7ffe23/1jl6nsjnk';
+      s1.charset='UTF-8';
+      s1.setAttribute('crossorigin','*');
+      s0.parentNode.insertBefore(s1,s0);
+      })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <script>
+      // Load GSAP
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+      
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Custom Cursor Logic
+      const cursor = document.getElementById('cursor');
+      
+      if (cursor && window.matchMedia("(min-width: 1024px)").matches) {
+        document.addEventListener('mousemove', (e) => {
+          // Instead of top/left which reflows, we use transform
+          cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        });
+
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, .interactive');
+        interactiveElements.forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            cursor.classList.add('hover');
+          });
+          el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('hover');
+          });
+        });
+      }
+
+      // Service Explanation Modal Logic
+      const serviceModal = document.getElementById('service-explanation-modal');
+      const serviceContent = document.getElementById('service-modal-content');
+      const serviceTitle = document.getElementById('service-modal-title');
+      const serviceSteps = document.getElementById('service-modal-steps');
+      const closeModalBtn = document.getElementById('close-service-modal');
+
+      window.addEventListener('open-service-modal', (e) => {
+        const { title, steps } = (e as CustomEvent).detail;
+        if(serviceTitle) serviceTitle.textContent = title;
+        if(serviceSteps) {
+          serviceSteps.innerHTML = steps.map((step: string) => `
+            <li class="flex items-start gap-4">
+              <div class="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold shrink-0 mt-1 border border-gold/40"><span class="block w-2 h-2 bg-gold rounded-full"></span></div>
+              <p class="text-lg text-white font-body leading-relaxed">${step}</p>
+            </li>
+          `).join('');
+        }
+        
+        if(serviceModal && serviceContent) {
+          serviceModal.classList.remove('opacity-0', 'pointer-events-none');
+          serviceContent.classList.remove('scale-95');
+          serviceContent.classList.add('scale-100');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+
+      const closeModal = () => {
+        if(serviceModal && serviceContent) {
+          serviceModal.classList.add('opacity-0', 'pointer-events-none');
+          serviceContent.classList.remove('scale-100');
+          serviceContent.classList.add('scale-95');
+          document.body.style.overflow = '';
+        }
+      };
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (serviceModal) {
+        serviceModal.addEventListener('click', (e) => {
+          if (e.target === serviceModal) closeModal();
+        });
+      }
+    </script>
+  </body>
+</html>

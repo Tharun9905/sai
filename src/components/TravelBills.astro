@@ -1,0 +1,147 @@
+---
+import { BusFront, TrainFront, Plane, Zap, Smartphone, Tv } from 'lucide-react';
+---
+
+<section id="travel-bills" class="py-24 px-4 relative overflow-hidden bg-deep-blue">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8">
+      
+      <!-- Travel Bookings -->
+      <div class="travel-section">
+        <h2 class="text-3xl font-display text-white mb-8 flex items-center gap-4">
+          <span class="w-8 h-[1px] bg-gold block"></span>
+          Travel Bookings
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-card p-6 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300 trigger-service-modal cursor-pointer" data-title="Bus Tickets" data-steps='["Give us your travel dates and destination.","We find the fastest and cheapest bus routes.","You walk out with a confirmed printed ticket in minutes."]'>
+            <div class="text-gold mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all drop-shadow-[0_0_10px_rgba(201,168,76,0.5)]">
+              <BusFront size={48} strokeWidth={1.5} />
+            </div>
+            <h4 class="font-display font-medium text-lg text-white">Bus</h4>
+            <span class="text-xs text-muted uppercase tracking-wider mt-1">Tickets</span>
+          </div>
+          
+          <div class="glass-card p-6 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300 trigger-service-modal cursor-pointer" data-title="Train Tickets" data-steps='["Tell us when and where you want to go.","We securely book through the IRCTC portal.","You receive your secure PNR and berth details instantly."]'>
+            <div class="text-gold mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all drop-shadow-[0_0_10px_rgba(201,168,76,0.5)]">
+              <TrainFront size={48} strokeWidth={1.5} />
+            </div>
+            <h4 class="font-display font-medium text-lg text-white">Train</h4>
+            <span class="text-xs text-muted uppercase tracking-wider mt-1">IRCTC</span>
+          </div>
+          
+          <div class="glass-card p-6 flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300 trigger-service-modal cursor-pointer" data-title="Flight Tickets" data-steps='["Provide your travel dates and passenger details.","We secure the best deals on premium or budget airlines.","You get your e-ticket and boarding pass assistance."]'>
+            <div class="text-gold mb-4 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all drop-shadow-[0_0_10px_rgba(201,168,76,0.5)]">
+              <Plane size={48} strokeWidth={1.5} />
+            </div>
+            <h4 class="font-display font-medium text-lg text-white">Flight</h4>
+            <span class="text-xs text-muted uppercase tracking-wider mt-1">Domestic/Intl</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Payments -->
+      <div class="bills-section">
+        <h2 class="text-3xl font-display text-white mb-8 flex items-center gap-4">
+          <span class="w-8 h-[1px] bg-gold block"></span>
+          Bill Payments
+        </h2>
+        
+        <div class="glass-card border-none bg-navy/50 p-8 rounded-2xl relative">
+          <!-- decorative bg -->
+          <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent rounded-2xl pointer-events-none"></div>
+          
+          <div class="flex flex-col gap-6 relative z-10">
+            <div class="flex items-center gap-6 p-4 rounded-xl hover:bg-white/5 transition-colors cursor-pointer interactive trigger-service-modal" data-title="Electricity Bill Payment" data-steps='["Just provide your USC or Service connection number.","We pull your latest bill securely.","Pay us in cash or UPI, and get a confirmed paid receipt immediately."]'>
+              <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <Zap size={24} />
+              </div>
+              <div class="flex-1">
+                <h4 class="text-lg font-display text-white">Electricity Bill</h4>
+                <p class="text-sm text-muted">APSPDCL / APEPDCL Quick Pay</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-6 p-4 rounded-xl hover:bg-white/5 transition-colors cursor-pointer interactive trigger-service-modal" data-title="Mobile Recharge" data-steps='["Provide your 10-digit mobile number and operator.","Choose a prepaid plan or let us suggest the best offer.","The recharge hits your phone instantly."]'>
+              <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <Smartphone size={24} />
+              </div>
+              <div class="flex-1">
+                <h4 class="text-lg font-display text-white">Mobile Recharge</h4>
+                <p class="text-sm text-muted">Jio, Airtel, Vi, BSNL</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-6 p-4 rounded-xl hover:bg-white/5 transition-colors cursor-pointer interactive trigger-service-modal" data-title="DTH Recharge" data-steps='["Provide your setup box or customer ID.","We process your specific DTH provider monthly pack.","Your TV services resume within minutes."]'>
+              <div class="w-12 h-12 rounded-full bg-gold/10 text-gold flex items-center justify-center shrink-0">
+                <Tv size={24} />
+              </div>
+              <div class="flex-1">
+                <h4 class="text-lg font-display text-white">DTH Recharge</h4>
+                <p class="text-sm text-muted">Tata Play, Airtel Digital, Dish TV</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Animated Counter -->
+    <div class="mt-20 text-center counter-section">
+      <div class="inline-block p-1 rounded-full bg-gradient-to-r from-transparent via-gold/30 to-transparent">
+        <div class="px-8 py-4 bg-deep-blue rounded-full border border-gold/20 flex items-center gap-4">
+          <span class="text-3xl md:text-5xl font-display text-white"><span class="counter-value">0</span>+</span>
+          <span class="text-sm font-body text-gold tracking-widest uppercase text-left leading-tight">Satisfied<br/>Customers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate sections in
+  gsap.from(".travel-section", {
+    x: -50, opacity: 0, duration: 1, ease: "power3.out",
+    scrollTrigger: { trigger: "#travel-bills", start: "top 75%" }
+  });
+
+  gsap.from(".bills-section", {
+    x: 50, opacity: 0, duration: 1, ease: "power3.out",
+    scrollTrigger: { trigger: "#travel-bills", start: "top 75%" }
+  });
+
+  // Animated counter
+  ScrollTrigger.create({
+    trigger: ".counter-section",
+    start: "top 85%",
+    onEnter: () => {
+      gsap.to(".counter-value", {
+        innerHTML: 1000,
+        duration: 2.5,
+        snap: { innerHTML: 1 },
+        ease: "power2.out"
+      });
+    },
+    once: true
+  });
+
+  // Service Modal Trigger logic
+  document.querySelectorAll(".trigger-service-modal").forEach(card => {
+    card.addEventListener("click", () => {
+      const title = card.getAttribute("data-title");
+      const stepsStr = card.getAttribute("data-steps");
+      if(title && stepsStr) {
+        const steps = JSON.parse(stepsStr);
+        window.dispatchEvent(new CustomEvent('open-service-modal', {
+          detail: { title, steps }
+        }));
+      }
+    });
+  });
+</script>

@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GridHub from '../components/GridHub.astro';
+
+---
+
+<Layout title="Digital Hub & Admin | Sri Lavanya Photo Studio" description="Government IDs, Education applications, printing and more.">
+  <main class="relative bg-deep-blue text-white overflow-hidden selection:bg-gold selection:text-deep-blue pt-20">
+    <div class="relative w-full h-[40vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-navy via-deep-blue to-deep-blue"></div>
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop')] opacity-0 mix-blend-overlay bg-cover bg-center scale-110 hero-bg-img"></div>
+      
+      <div class="relative z-10 text-center px-4 hero-content opacity-0 translate-y-10">
+        <h1 class="text-5xl md:text-7xl font-display font-medium text-white mb-4">Digital Hub</h1>
+        <div class="w-0 h-[2px] bg-gold mx-auto mb-6 hero-line"></div>
+        <p class="text-xl font-body text-gold-light max-w-2xl mx-auto">Fast, secure, and precise online services.</p>
+      </div>
+    </div>
+    
+    <GridHub />
+
+    <div class="text-center pb-32">
+      <a href="/contact" class="inline-block border border-gold hover:bg-gold hover:text-deep-blue text-gold font-body uppercase tracking-wider text-sm px-8 py-4 transition-colors">Inquire Now</a>
+    </div>
+  </main>
+  
+  <script>
+    import { gsap } from "gsap";
+    
+    const tl = gsap.timeline();
+    tl.to(".hero-bg-img", { scale: 1, opacity: 0.1, duration: 2, ease: "power2.out" })
+      .to(".hero-content", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=1.5")
+      .to(".hero-line", { width: 96, duration: 0.8, ease: "power2.inOut" }, "-=0.8");
+  </script>
+</Layout>
