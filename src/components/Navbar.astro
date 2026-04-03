@@ -46,7 +46,7 @@ const navLinks = [
     <!-- Mobile Menu Toggle -->
     <button id="mobile-menu-btn" class="md:hidden text-white interactive">
       <Menu size={28} id="menu-icon" />
-      <X size={28} id="close-icon" class="hidden" />
+      <X size={28} id="close-icon" className="hidden" />
     </button>
   </div>
 
@@ -78,8 +78,10 @@ const navLinks = [
     btn.addEventListener('click', () => {
       menu.classList.toggle('hidden');
       menu.classList.toggle('flex');
-      menuIcon.classList.toggle('hidden');
-      closeIcon.classList.toggle('hidden');
+      if (menuIcon && closeIcon) {
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      }
       document.body.classList.toggle('overflow-hidden');
     });
   }
@@ -87,10 +89,12 @@ const navLinks = [
   // Smooth blur logic on scroll
   window.addEventListener('scroll', () => {
     const nav = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-      nav.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
-    } else {
-      nav.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
+    if (nav) {
+      if (window.scrollY > 50) {
+        nav.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
+      } else {
+        nav.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
+      }
     }
   });
 </script>

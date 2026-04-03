@@ -94,25 +94,27 @@ const chars = title.split("");
 
   // Generate glowing particles
   const particlesContainer = document.querySelector(".hero-particles");
-  for (let i = 0; i < 30; i++) {
-    const particle = document.createElement("div");
-    particle.className = "absolute rounded-full bg-gold/40 mix-blend-screen";
-    const size = Math.random() * 6 + 2;
-    particle.style.width = size + "px";
-    particle.style.height = size + "px";
-    particle.style.top = Math.random() * 100 + "%";
-    particle.style.left = Math.random() * 100 + "%";
-    particlesContainer.appendChild(particle);
+  if (particlesContainer) {
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement("div");
+      particle.className = "absolute rounded-full bg-gold/40 mix-blend-screen";
+      const size = Math.random() * 6 + 2;
+      particle.style.width = size + "px";
+      particle.style.height = size + "px";
+      particle.style.top = Math.random() * 100 + "%";
+      particle.style.left = Math.random() * 100 + "%";
+      particlesContainer.appendChild(particle);
 
-    gsap.to(particle, {
-      y: -Math.random() * 200 - 100,
-      x: (Math.random() - 0.5) * 100,
-      opacity: 0,
-      duration: Math.random() * 5 + 5,
-      repeat: -1,
-      ease: "var(--ease-none)",
-      delay: Math.random() * 5
-    });
+      gsap.to(particle, {
+        y: -Math.random() * 200 - 100,
+        x: (Math.random() - 0.5) * 100,
+        opacity: 0,
+        duration: Math.random() * 5 + 5,
+        repeat: -1,
+        ease: "var(--ease-none)",
+        delay: Math.random() * 5
+      });
+    }
   }
 
   // Parallax background ScrollTrigger
